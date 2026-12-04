@@ -77,6 +77,28 @@ build() {
   # Install all workspace dependencies for turbo build
   pnpm install --frozen-lockfile --ignore-scripts
 
+  # tsdown loads tsdown.config.ts through `unrun`, which bundles the config with
+  # rolldown and defines `__dirname` / `__filename` as module-level consts.
+  # unrun pulls in rolldown-plugin-dts, which depends on yuku-parser / yuku-codegen,
+  # and their binding.js also declares `const __dirname` -- so the bundled config
+  # dies with "[PARSE_ERROR] Identifier `__dirname` has already been declared"
+  # and shared-ast-primitives never builds. Renaming the yuku-local constant is
+  # enough to unblock it (upstream yuku is unmaintained at 0.8.x).
+  python - <<'PY_YUKU'
+import pathlib
+
+for pkg in ("yuku-parser", "yuku-codegen"):
+    for binding in pathlib.Path("node_modules/.pnpm").glob(f"{pkg}@*/node_modules/{pkg}/binding.js"):
+        src = binding.read_text(encoding="utf-8")
+        patched = src.replace(
+            "const __dirname =", "const __yuku_dirname ="
+        ).replace("join(__dirname,", "join(__yuku_dirname,")
+        if patched == src:
+            continue
+        binding.write_text(patched, encoding="utf-8")
+        print(f"patched {binding}")
+PY_YUKU
+
   # Fix template resolution for remote-bindings build
   # The embed-workers plugin uses import.meta.dirname which resolves incorrectly
   # when the script is compiled and executed from node_modules/.unrun/
