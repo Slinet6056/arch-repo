@@ -1,5 +1,5 @@
 pkgname=ai-toolbox
-pkgver=1.2.6
+pkgver=1.2.7
 pkgrel=1
 pkgdesc="AI Toolbox (binary AppImage release)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ source=(
   "${_appimage}::https://github.com/coulsontl/ai-toolbox/releases/download/v${pkgver}/${_appimage}"
 )
 noextract=("${_appimage}")
-sha256sums=('60a26128706c1d968731066199d2298e2d71b0c47b70b27e10dcc9623da0eaba')
+sha256sums=('f3dceec272476735a2338e515fb358e4e4fa93bbca8b987eea3f0005c0d04c8d')
 
 prepare() {
   rm -rf squashfs-root
