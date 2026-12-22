@@ -1,5 +1,5 @@
 pkgname=wrangler
-pkgver=4.176.2
+pkgver=4.177.0
 pkgrel=1
 _esbuild_ver='0.28.2'
 _node_ver='22.14.0'
@@ -28,10 +28,10 @@ options=(!lto)
 source=(https://github.com/cloudflare/workers-sdk/archive/refs/tags/wrangler@${pkgver}.tar.gz
   "esbuild-${_esbuild_ver}.tar.gz::https://github.com/evanw/esbuild/archive/v${_esbuild_ver}.tar.gz"
   "node-v${_node_ver}-linux-x64.tar.xz::https://nodejs.org/dist/v${_node_ver}/node-v${_node_ver}-linux-x64.tar.xz")
-sha256sums=('49a996a6675c2e55bac5b4d89ee9ad9ed6ea10fcf4fdca71a6d80b19ee8aa828'
+sha256sums=('312f64729cfed605a0649a3f687a5418fdd47130569137fd2b3a8fd2a965ed30'
             '300162f899361d9f0263065f8728ef9086dcfc1a3d36bcbc4e0abe5de9c58bf8'
             '69b09dba5c8dcb05c4e4273a4340db1005abeafe3927efda2bc5b249e80437ec')
-b2sums=('79d673b628bacd54605d5ef1279f17fde02e2cbde34a5216250bc491376ecb2b98ed9e2d1a83e39cc9a455324bcf27825f14b0e450f5ff8b67c636c29acf7ba1'
+b2sums=('8697aaca63d44b01ea5b4e06b7370e220ec882938d0f8a9e2f7e8e9f503e30d02015a129286276e90f5c8ffae92a82ecf8e73feda215fed44261c0762ab3a1cd'
         '1ab99f6a65f06eafd517d5e05be498867d8ec0fd7d1235afae371e3bdb6f0eef65da9399da37eb69fdec7c3bca16e0a94ea88e9c506491497bfa8e1cd886f9f8'
         'c51c1343fd6cbc3a4c0f4291543c1573e036d72d413531d79d29be53f526f9ceefc0c2e290211fb05cbea3a5e2b7a246c7cce65c383c69f55ea7dbd5b49b93fa')
 
