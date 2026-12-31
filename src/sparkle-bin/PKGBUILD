@@ -1,5 +1,5 @@
 pkgname="sparkle-bin"
-pkgver=1.26.11
+pkgver=1.26.12
 pkgrel=1
 pkgdesc="Another Mihomo GUI"
 arch=("x86_64" "aarch64")
@@ -13,8 +13,8 @@ provides=("sparkle=${pkgver}")
 conflicts=('sparkle' 'sparkle-git' 'sparkle-electron-git')
 license=("GPL-3.0-only")
 source=("https://github.com/xishang0128/sparkle/releases/download/${pkgver}/sparkle-linux-${pkgver}-amd64.deb")
-sha256sums=('f3fa79e40a143edcaa59b5e12036ea3702a7519f530c31da519dcf94968be132')
-sha256sums_aarch64=('04944e48829ad59bb10eb1a339a2a789c3fced8d1afccc407bac7dba11070332')
+sha256sums=('b00bac2027aa077bbdba37a00de1a3c25df17844e200d254d4642775f9c0c4a7')
+sha256sums_aarch64=('f18b273e5e5c7f40869496509fbf95edf81631f375486d8b05f9cca7c351f84d')
 source_aarch64=("https://github.com/xishang0128/sparkle/releases/download/${pkgver}/sparkle-linux-${pkgver}-arm64.deb")
 
 prepare() {
